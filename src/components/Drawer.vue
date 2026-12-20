@@ -1,13 +1,13 @@
 <script setup lang="ts">
 import { ref, inject, computed } from 'vue';
 import type { Ref } from 'vue';
-import axios from 'axios';
 
 import CartList from './CartList.vue';
 import DrawerHead from './DrawerHead.vue';
 import InfoBlock from './InfoBlock.vue';
 import type { Order } from '@/types.ts';
 import { cartKey } from '@/types.ts';
+import api from '@/api.ts';
 
 const { cart, closeDrawer, totalPrice, vatPrice } = inject(cartKey)!;
 
@@ -20,7 +20,7 @@ const createOrder = async () => {
   try {
     isCreating.value = true;
 
-    const { data } = await axios.post<Order>('/api/orders', {
+    const { data } = await api.post<Order>('/orders', {
       items: cart.value,
       totalPrice: totalPrice.value
     });

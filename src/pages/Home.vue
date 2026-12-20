@@ -6,6 +6,7 @@ import debounce from 'lodash.debounce';
 import CardList from '../components/CardList.vue';
 import type { Item, Favorite, Filters, UrlParams } from '../types';
 import { cartKey } from '../types';
+import api from '@/api.ts';
 
 const { cart, addToCart, removeFromCart } = inject(cartKey)!;
 
@@ -32,11 +33,11 @@ const addToFavorite = async (item: Item): Promise<void> => {
 
       item.isFavorite = true;
 
-      const { data } = await axios.post<Favorite>('/api/favorites', obj);
+      const { data } = await api.post<Favorite>('/favorites', obj);
       item.favoriteId = data.id;
     } else {
       item.isFavorite = false;
-      await axios.delete(`/api/favorites/${item.favoriteId}`);
+      await api.delete(`/favorites/${item.favoriteId}`);
       item.favoriteId = undefined;
     }
   } catch (err) {
@@ -54,7 +55,7 @@ const onClickAddPlus = (item: Item) => {
 
 const fetchFavorites = async () => {
   try {
-    const { data: favorites } = await axios.get<Favorite[]>(`/api/favorites`);
+    const { data: favorites } = await api.get<Favorite[]>(`/favorites`);
 
     items.value = items.value.map((item) => {
       const favorite = favorites.find((favorite) => item.id === favorite.item_id);
@@ -84,7 +85,7 @@ const fetchItems = async () => {
       params.title = `*${filters.query}*`;
     }
 
-    const { data } = await axios.get<Item[]>(`/api/items`, {
+    const { data } = await api.get<Item[]>(`/items`, {
       params
     });
     items.value = data.map((item) => ({

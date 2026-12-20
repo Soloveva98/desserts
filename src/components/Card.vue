@@ -9,6 +9,8 @@ defineProps<{
   onClickFavorite?: () => void;
   onClickAdd?: () => void;
 }>();
+
+const baseUrl = import.meta.env.BASE_URL;
 </script>
 
 <template>
@@ -18,12 +20,12 @@ defineProps<{
     <div class="flex-1">
       <img
         v-if="onClickFavorite"
-        :src="!isFavorite ? '/like-1.svg' : '/like-2.svg'"
+        :src="`${baseUrl}${!isFavorite ? '/like-1.svg' : '/like-2.svg'}`"
         alt="Like 1"
         class="absolute top-8 left-8"
         @click="onClickFavorite"
       />
-      <img :src="imageUrl" alt="Dessert" class="max-[460px]:m-auto" />
+      <img :src="`${baseUrl}${imageUrl}`" alt="Dessert" class="max-[460px]:m-auto" />
 
       <p class="mt-2 text-[14px] leading-tight">{{ title }}</p>
     </div>
@@ -37,7 +39,7 @@ defineProps<{
       <img
         v-if="onClickAdd"
         class="w-8 h-8"
-        :src="!isAdded ? '/plus.svg' : '/checked.svg'"
+        :src="`${baseUrl}${!isAdded ? '/plus.svg' : '/checked.svg'}`"
         alt="Plus"
         @click="onClickAdd"
       />

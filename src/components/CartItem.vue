@@ -9,11 +9,13 @@ defineProps<{
 const emit = defineEmits<{
   onClickRemove: [];
 }>();
+
+const baseUrl = import.meta.env.BASE_URL;
 </script>
 
 <template>
   <div class="flex items-center border border-slate-200 p-4 rounded-xl gap-4">
-    <img class="w-16 h-16" :src="imageUrl" :alt="title" />
+    <img class="w-16 h-16" :src="`${baseUrl}${imageUrl}`" :alt="title" />
 
     <div class="flex flex-col w-full flex-1">
       <p>{{ title }}</p>
